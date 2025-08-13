@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जन्माष्टमी की शुभकामनाएं! 🦚</title>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e3f2fd;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            color: #1a237e;
+            position: relative;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 15px rgba(255, 235, 59, 0.5);
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .container::before,
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-image: url('dahi-handi.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            top: 20%;
+            opacity: 0.8;
+            z-index: 1;
+            animation: moveHandi 3s infinite alternate;
+        }
+        .container::before {
+            left: -30px;
+        }
+        .container::after {
+            right: -30px;
+            transform: scaleX(-1) rotate(5deg);
+        }
+        @keyframes moveHandi {
+            from { transform: translateY(0); }
+            to { transform: translateY(10px); }
+        }
+        h1 {
+            font-family: 'Charm', cursive;
+            font-size: 2.2em;
+            margin: 0;
+            color: #0d47a1;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 1s;
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        img {
+            max-width: 100%;
+            max-height: 60vh;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            object-fit: contain;
+            animation: pulse 2s infinite alternate;
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        .input-group {
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1a237e;
+        }
+        .input-group input {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 2px solid #0d47a1;
+            border-radius: 10px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        .share-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .share-btn, .whatsapp-btn {
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .share-btn {
+            background-color: #1a73e8;
+        }
+        .share-btn:hover {
+            background-color: #155bb5;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        .share-icon {
+            font-size: 20px;
+        }
+        .ad-container {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .ad-top {
+            margin-bottom: 20px;
+        }
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="ad-container ad-top">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '505714493b8d7ef23cb3620b2514d248',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/505714493b8d7ef23cb3620b2514d248/invoke.js"></script>
+    </div>
+
+    <div class="container">
+        <img id="main-image" src="krishna.png" alt="Bhagwan Shri Krishna ki photo">
+        
+        <h1 id="greeting-message"></h1>
+
+        <div id="input-section">
+            <div class="input-group">
+                <label for="nameInput">अपना नाम यहाँ लिखें 🦚👇</label>
+                <input type="text" id="nameInput" placeholder="जैसे: मोहन">
+            </div>
+
+            <div class="ad-container">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '505714493b8d7ef23cb3620b2514d248',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.highperformanceformat.com/505714493b8d7ef23cb3620b2514d248/invoke.js"></script>
+            </div>
+            
+            <div class="share-btn-group">
+                <button id="whatsappBtn" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button id="shareBtn" class="share-btn">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const greetingMessage = document.getElementById('greeting-message');
+        const nameInput = document.getElementById('nameInput');
+        const shareBtn = document.getElementById('shareBtn');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const fireworksCanvas = document.getElementById('fireworks-canvas');
+        const ctx = fireworksCanvas.getContext('2d');
+        let W, H;
+        const numFireworks = 15;
+        const gravity = 0.06;
+
+        function resizeCanvas() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            fireworksCanvas.width = W;
+            fireworksCanvas.height = H;
+        }
+
+        class Particle {
+            constructor(x, y, color, size, velocityY) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.size = size;
+                this.velocityY = velocityY;
+                this.alpha = 1;
+                this.gravity = gravity;
+            }
+            update() {
+                this.velocityY += this.gravity;
+                this.y += this.velocityY;
+                this.alpha -= 0.01;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firework {
+            constructor(startX, startY) {
+                this.x = startX;
+                this.y = startY;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.radius = 3;
+                this.velocityY = -Math.random() * 8 - 8;
+                this.gravity = gravity;
+                this.particles = [];
+                this.exploded = false;
+            }
+            update() {
+                this.y += this.velocityY;
+                this.velocityY += this.gravity;
+
+                if (this.velocityY >= 0 && !this.exploded) {
+                    this.explode();
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+            explode() {
+                this.exploded = true;
+                const numParticles = 100;
+                for (let i = 0; i < numParticles; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 3 + 1;
+                    this.particles.push(new Particle(this.x, this.y, this.color, Math.random() * 2 + 1, Math.sin(angle) * velocity));
+                }
+            }
+            updateParticles() {
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    this.particles[i].update();
+                    if (this.particles[i].alpha <= 0) {
+                        this.particles.splice(i, 1);
+                    }
+                }
+            }
+            drawParticles() {
+                this.particles.forEach(particle => particle.draw());
+            }
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < numFireworks; i++) {
+                const startX = Math.random() * W;
+                const startY = H;
+                setTimeout(() => {
+                    fireworks.push(new Firework(startX, startY));
+                }, i * 200);
+            }
+        }
+
+        let fireworks = [];
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.clearRect(0, 0, W, H);
+
+            fireworks.forEach((firework, index) => {
+                firework.update();
+                firework.draw();
+                firework.updateParticles();
+                firework.drawParticles();
+
+                if (firework.particles.length === 0 && firework.exploded) {
+                    fireworks.splice(index, 1);
+                }
+            });
+        }
+
+        function startFireworks() {
+            resizeCanvas();
+            fireworks = [];
+            createFireworks();
+            animateFireworks();
+            setTimeout(() => {
+                fireworks = [];
+            }, 5000);
+        }
+
+        function getQueryParams() {
+            const params = {};
+            window.location.search.substring(1).split('&').forEach(param => {
+                const [key, value] = param.split('=');
+                if (key && value) {
+                    params['from'] = decodeURIComponent(value);
+                }
+            });
+            return params;
+        }
+
+        function updateUI() {
+            const params = getQueryParams();
+            const senderName = params['from'];
+
+            if (senderName) {
+                greetingMessage.textContent = `${senderName} ki taraf se, जन्माष्टमी की हार्दिक शुभकामनाएं! 🙏🦚`;
+                document.getElementById('input-section').style.display = 'none';
+                startFireworks();
+            } else {
+                greetingMessage.textContent = 'जन्माष्टमी की हार्दिक शुभकामनाएं! 🙏🦚';
+            }
+        }
+
+        async function shareGreeting() {
+            const name = nameInput.value.trim();
+            if (!name) {
+                alert('कृपया अपना नाम दर्ज करें।');
+                return;
+            }
+            
+            const newUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?from=${encodeURIComponent(name)}`;
+            const message = `जन्माष्टमी की हार्दिक शुभकामनाएं! 🙏🦚\n${name} ki taraf se aapko shubh kamnayein. Is link par click karke dekhein:`;
+            
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'जन्माष्टमी की शुभकामनाएं!',
+                        text: message,
+                        url: newUrl,
+                    });
+                    console.log('Shared successfully!');
+                } catch (error) {
+                    console.error('Error sharing:', error);
+                }
+            } else {
+                alert('आपके ब्राउज़र में शेयर विकल्प उपलब्ध नहीं है।');
+            }
+        }
+
+        function shareOnWhatsApp() {
+            const name = nameInput.value.trim();
+            if (!name) {
+                alert('कृपया अपना नाम दर्ज करें।');
+                return;
+            }
+
+            const newUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?from=${encodeURIComponent(name)}`;
+            const message = `जन्माष्टमी की हार्दिक शुभकामनाएं! 🙏🦚\n${name} ki taraf se aapko shubh kamnayein. Is link par click karke dekhein:\n${newUrl}`;
+
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        shareBtn.addEventListener('click', shareGreeting);
+        whatsappBtn.addEventListener('click', shareOnWhatsApp);
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            window.addEventListener('resize', resizeCanvas);
+        });
+    </script>
+</body>
+</html>
